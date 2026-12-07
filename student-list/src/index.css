@@ -84,3 +84,10 @@ input:focus, select:focus { outline: 2px solid var(--primary); border-color: tra
 /* ---------- Toolbar ---------- */
 .toolbar { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .toolbar input[type="search"] { flex: 1 1 220px; }
+
+
+/* ---------- Sorting ---------- */
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--primary); }
+th.asc::after  { content: " ▲"; }
+th.desc::after { content: " ▼"; }

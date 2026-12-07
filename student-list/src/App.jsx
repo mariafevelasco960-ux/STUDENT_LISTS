@@ -13,13 +13,22 @@ export default function App() {
   const editingStudent = students.find(s => s.id === editingId) || null;
   const [search, setSearch] = useState('');
   const [course, setCourse] = useState('');
+  const [sort, setSort] = useState({ key: null, dir: 1 });
   const q = search.trim().toLowerCase();
 
-  const visible = students.filter(
-    s =>
-      (!q || [s.name, s.email, s.course].some(v => v.toLowerCase().includes(q))) &&
-      (!course || s.course === course)
-  );
+  const visible = students
+    .filter(
+      s =>
+        (!q || [s.name, s.email, s.course].some(v => v.toLowerCase().includes(q))) &&
+        (!course || s.course === course)
+    )
+    .sort((a, b) => {
+      if (!sort.key) return 0;
+      const x = a[sort.key];
+      const y = b[sort.key];
+      const result = typeof x === 'number' ? x - y : String(x).localeCompare(String(y));
+      return result * sort.dir;
+    });
 
   function handleSave(data) {
     if (editingId) {
@@ -38,6 +47,10 @@ export default function App() {
     }
   }
 
+  function handleSort(key) {
+    setSort(s => (s.key === key ? { key, dir: -s.dir } : { key, dir: 1 }));
+  }
+
   return (
     <>
       <Header />
@@ -52,7 +65,13 @@ export default function App() {
         <section className="card">
           <h2>Students</h2>
           <Toolbar search={search} onSearch={setSearch} course={course} onCourse={setCourse} />
-          <StudentTable students={visible} onEdit={setEditingId} onDelete={handleDelete} />
+          <StudentTable
+            students={visible}
+            sort={sort}
+            onSort={handleSort}
+            onEdit={setEditingId}
+            onDelete={handleDelete}
+          />
         </section>
       </main>
       <footer>Made with React &amp; Vite</footer>
