@@ -91,3 +91,10 @@ th.sortable { cursor: pointer; user-select: none; }
 th.sortable:hover { color: var(--primary); }
 th.asc::after  { content: " ▲"; }
 th.desc::after { content: " ▼"; }
+
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1rem; }
+.stats div { background: var(--bg); border-radius: 10px; padding: .75rem; text-align: center; }
+.stats strong { display: block; font-size: 1.25rem; }
+.stats span { color: var(--muted); font-size: .8rem; }

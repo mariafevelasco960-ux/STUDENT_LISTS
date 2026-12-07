@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Header from './components/Header';
 import StudentForm from './components/StudentForm';
 import Toolbar from './components/Toolbar';
+import Stats from './components/Stats';
 import StudentTable from './components/StudentTable';
 import useLocalStorage from './hooks/useLocalStorage';
 import { SAMPLE_STUDENTS, STORAGE_KEY } from './constants';
@@ -65,6 +66,7 @@ export default function App() {
         <section className="card">
           <h2>Students</h2>
           <Toolbar search={search} onSearch={setSearch} course={course} onCourse={setCourse} />
+          <Stats students={visible} total={students.length} />
           <StudentTable
             students={visible}
             sort={sort}
