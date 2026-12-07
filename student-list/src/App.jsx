@@ -4,6 +4,7 @@ import StudentForm from './components/StudentForm';
 import Toolbar from './components/Toolbar';
 import Stats from './components/Stats';
 import StudentTable from './components/StudentTable';
+import EmptyState from './components/EmptyState';
 import useLocalStorage from './hooks/useLocalStorage';
 import { SAMPLE_STUDENTS, STORAGE_KEY } from './constants';
 
@@ -74,6 +75,7 @@ export default function App() {
             onEdit={setEditingId}
             onDelete={handleDelete}
           />
+          {visible.length === 0 && <EmptyState hasStudents={students.length > 0} />}
         </section>
       </main>
       <footer>Made with React &amp; Vite</footer>

@@ -98,3 +98,7 @@ th.desc::after { content: " ▼"; }
 .stats div { background: var(--bg); border-radius: 10px; padding: .75rem; text-align: center; }
 .stats strong { display: block; font-size: 1.25rem; }
 .stats span { color: var(--muted); font-size: .8rem; }
+
+
+/* ---------- Empty state ---------- */
+.empty { text-align: center; color: var(--muted); padding: 1.5rem 0 .5rem; }
