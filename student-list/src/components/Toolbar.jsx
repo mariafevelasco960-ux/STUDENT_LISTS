@@ -1,6 +1,6 @@
 import { COURSES } from '../constants';
 
-export default function Toolbar({ search, onSearch, course, onCourse }) {
+export default function Toolbar({ search, onSearch, course, onCourse, onExport }) {
   return (
     <div className="toolbar">
       <input
@@ -15,6 +15,9 @@ export default function Toolbar({ search, onSearch, course, onCourse }) {
           <option key={c}>{c}</option>
         ))}
       </select>
+      <button type="button" className="btn secondary" onClick={onExport}>
+        Export CSV
+      </button>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import Stats from './components/Stats';
 import StudentTable from './components/StudentTable';
 import EmptyState from './components/EmptyState';
 import useLocalStorage from './hooks/useLocalStorage';
+import { exportCsv } from './utils/exportCsv';
 import { SAMPLE_STUDENTS, STORAGE_KEY } from './constants';
 
 export default function App() {
@@ -66,7 +67,13 @@ export default function App() {
         />
         <section className="card">
           <h2>Students</h2>
-          <Toolbar search={search} onSearch={setSearch} course={course} onCourse={setCourse} />
+          <Toolbar
+            search={search}
+            onSearch={setSearch}
+            course={course}
+            onCourse={setCourse}
+            onExport={() => exportCsv(visible)}
+          />
           <Stats students={visible} total={students.length} />
           <StudentTable
             students={visible}
