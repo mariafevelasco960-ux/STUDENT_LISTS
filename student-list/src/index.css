@@ -34,7 +34,6 @@ body {
 .card h2 { margin-top: 0; }
 footer { text-align: center; color: var(--muted); padding: 1.5rem; font-size: .85rem; }
 
-
 /* ---------- Buttons ---------- */
 .btn {
   background: var(--primary);
@@ -63,7 +62,6 @@ td:last-child { white-space: nowrap; }
 .grade.mid  { background: #fef9c3; color: #854d0e; }
 .grade.low  { background: #fee2e2; color: #991b1b; }
 
-
 /* ---------- Form ---------- */
 .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
 .field { display: flex; flex-direction: column; gap: .25rem; }
@@ -80,11 +78,9 @@ input:focus, select:focus { outline: 2px solid var(--primary); border-color: tra
 .error { color: var(--danger); min-height: 1em; }
 .actions { margin-top: 1rem; display: flex; gap: .5rem; }
 
-
 /* ---------- Toolbar ---------- */
 .toolbar { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .toolbar input[type="search"] { flex: 1 1 220px; }
-
 
 /* ---------- Sorting ---------- */
 th.sortable { cursor: pointer; user-select: none; }
@@ -92,13 +88,32 @@ th.sortable:hover { color: var(--primary); }
 th.asc::after  { content: " ▲"; }
 th.desc::after { content: " ▼"; }
 
-
 /* ---------- Stats ---------- */
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1rem; }
 .stats div { background: var(--bg); border-radius: 10px; padding: .75rem; text-align: center; }
 .stats strong { display: block; font-size: 1.25rem; }
 .stats span { color: var(--muted); font-size: .8rem; }
 
-
 /* ---------- Empty state ---------- */
 .empty { text-align: center; color: var(--muted); padding: 1.5rem 0 .5rem; }
+
+/* ---------- Dark mode ---------- */
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --border: #334155;
+}
+:root[data-theme="dark"] .grade.good { background: #14532d; color: #bbf7d0; }
+:root[data-theme="dark"] .grade.mid  { background: #713f12; color: #fef08a; }
+:root[data-theme="dark"] .grade.low  { background: #7f1d1d; color: #fecaca; }
+.topbar .btn.secondary { background: rgba(255,255,255,.2); padding: .3rem .7rem; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr; }
+  th, td { padding: .5rem .35rem; font-size: .9rem; }
+  .container { margin: 1rem auto; }
+}

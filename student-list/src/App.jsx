@@ -6,12 +6,14 @@ import Stats from './components/Stats';
 import StudentTable from './components/StudentTable';
 import EmptyState from './components/EmptyState';
 import useLocalStorage from './hooks/useLocalStorage';
+import useTheme from './hooks/useTheme';
 import { exportCsv } from './utils/exportCsv';
 import { SAMPLE_STUDENTS, STORAGE_KEY } from './constants';
 
 export default function App() {
   const [students, setStudents] = useLocalStorage(STORAGE_KEY, SAMPLE_STUDENTS);
   const [editingId, setEditingId] = useState(null);
+  const [theme, toggleTheme] = useTheme();
 
   const editingStudent = students.find(s => s.id === editingId) || null;
   const [search, setSearch] = useState('');
@@ -56,7 +58,7 @@ export default function App() {
 
   return (
     <>
-      <Header />
+      <Header theme={theme} onToggleTheme={toggleTheme} />
       <main className="container">
         <StudentForm
           key={editingId ?? 'new'}

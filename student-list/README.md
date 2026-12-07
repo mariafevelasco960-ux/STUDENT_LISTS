@@ -1,16 +1,25 @@
-# React + Vite
+# 🎓 Student List
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A student management website built with React and Vite.
+Data is saved in your browser (localStorage), so no server or database is needed.
 
-Currently, two official plugins are available:
+## Features
+- Add, edit and delete students
+- Form validation (name, email, duplicate email, course, grade)
+- Live search and course filter
+- Sortable columns
+- Statistics (count, average grade, top student)
+- Export the visible list to CSV
+- Dark mode and responsive layout
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
+```
+npm install
+npm run dev
+```
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Build for production
+```
+npm run build
+npm run preview
+```
