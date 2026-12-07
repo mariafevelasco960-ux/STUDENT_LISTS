@@ -11,6 +11,13 @@ export default function App() {
     setStudents(list => [...list, { id: crypto.randomUUID(), ...data }]);
   }
 
+  function handleDelete(id) {
+  const s = students.find(x => x.id === id);
+  if (s && window.confirm(`Delete ${s.name}?`)) {
+    setStudents(list => list.filter(x => x.id !== id));
+  }
+}
+
   return (
     <>
       <Header />
@@ -18,7 +25,7 @@ export default function App() {
         <StudentForm students={students} onSave={handleSave} />
         <section className="card">
           <h2>Students</h2>
-          <StudentTable students={students} />
+          <StudentTable students={students} onDelete={handleDelete} />
         </section>
       </main>
       <footer>Made with React &amp; Vite</footer>
