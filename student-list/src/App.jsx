@@ -5,10 +5,10 @@ import useLocalStorage from './hooks/useLocalStorage';
 import { SAMPLE_STUDENTS, STORAGE_KEY } from './constants';
 
 export default function App() {
-  const [students] = useLocalStorage(STORAGE_KEY, SAMPLE_STUDENTS);
+  const [students, setStudents] = useLocalStorage(STORAGE_KEY, SAMPLE_STUDENTS);
 
   function handleSave(data) {
-    console.log('Save student', data); // replaced in commit 9
+    setStudents(list => [...list, { id: crypto.randomUUID(), ...data }]);
   }
 
   return (
