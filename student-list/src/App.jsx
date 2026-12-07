@@ -15,7 +15,7 @@ export default function App() {
     <>
       <Header />
       <main className="container">
-        <StudentForm onSave={handleSave} />
+        <StudentForm students={students} onSave={handleSave} />
         <section className="card">
           <h2>Students</h2>
           <StudentTable students={students} />
