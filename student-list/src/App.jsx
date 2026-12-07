@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import Header from './components/Header';
 import StudentForm from './components/StudentForm';
+import Toolbar from './components/Toolbar';
 import StudentTable from './components/StudentTable';
 import useLocalStorage from './hooks/useLocalStorage';
-import Toolbar from './components/Toolbar';
 import { SAMPLE_STUDENTS, STORAGE_KEY } from './constants';
 
 export default function App() {
@@ -11,10 +11,10 @@ export default function App() {
   const [editingId, setEditingId] = useState(null);
 
   const editingStudent = students.find(s => s.id === editingId) || null;
-
   const [search, setSearch] = useState('');
   const [course, setCourse] = useState('');
   const q = search.trim().toLowerCase();
+
   const visible = students.filter(
     s =>
       (!q || [s.name, s.email, s.course].some(v => v.toLowerCase().includes(q))) &&
