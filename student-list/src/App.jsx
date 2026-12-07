@@ -13,9 +13,12 @@ export default function App() {
   const editingStudent = students.find(s => s.id === editingId) || null;
 
   const [search, setSearch] = useState('');
+  const [course, setCourse] = useState('');
   const q = search.trim().toLowerCase();
   const visible = students.filter(
-    s => !q || [s.name, s.email, s.course].some(v => v.toLowerCase().includes(q))
+    s =>
+      (!q || [s.name, s.email, s.course].some(v => v.toLowerCase().includes(q))) &&
+      (!course || s.course === course)
   );
 
   function handleSave(data) {
@@ -48,7 +51,7 @@ export default function App() {
         />
         <section className="card">
           <h2>Students</h2>
-          <Toolbar search={search} onSearch={setSearch} />
+          <Toolbar search={search} onSearch={setSearch} course={course} onCourse={setCourse} />
           <StudentTable students={visible} onEdit={setEditingId} onDelete={handleDelete} />
         </section>
       </main>
