@@ -4,9 +4,20 @@ import { validateStudent } from '../utils/validate';
 
 const EMPTY = { name: '', email: '', course: '', grade: '' };
 
-export default function StudentForm({ students, onSave }) {
-  const [values, setValues] = useState(EMPTY);
+function toValues(student) {
+  if (!student) return EMPTY;
+  return {
+    name: student.name,
+    email: student.email,
+    course: student.course,
+    grade: String(student.grade),
+  };
+}
+
+export default function StudentForm({ students, editingStudent, onSave, onCancel }) {
+  const [values, setValues] = useState(() => toValues(editingStudent));
   const [errors, setErrors] = useState({});
+  const isEditing = Boolean(editingStudent);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -15,7 +26,7 @@ export default function StudentForm({ students, onSave }) {
 
   function handleSubmit(e) {
     e.preventDefault();
-    const found = validateStudent(values, students);
+    const found = validateStudent(values, students, editingStudent?.id);
     setErrors(found);
     if (Object.keys(found).length > 0) return;
 
@@ -30,7 +41,7 @@ export default function StudentForm({ students, onSave }) {
 
   return (
     <section className="card">
-      <h2>Add student</h2>
+      <h2>{isEditing ? 'Edit student' : 'Add student'}</h2>
       <form onSubmit={handleSubmit} noValidate>
         <div className="form-grid">
           <div className="field">
@@ -64,7 +75,14 @@ export default function StudentForm({ students, onSave }) {
         </div>
 
         <div className="actions">
-          <button type="submit" className="btn">Add student</button>
+          <button type="submit" className="btn">
+            {isEditing ? 'Save changes' : 'Add student'}
+          </button>
+          {isEditing && (
+            <button type="button" className="btn secondary" onClick={onCancel}>
+              Cancel
+            </button>
+          )}
         </div>
       </form>
     </section>

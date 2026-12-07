@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import Header from './components/Header';
 import StudentForm from './components/StudentForm';
 import StudentTable from './components/StudentTable';
@@ -6,26 +7,41 @@ import { SAMPLE_STUDENTS, STORAGE_KEY } from './constants';
 
 export default function App() {
   const [students, setStudents] = useLocalStorage(STORAGE_KEY, SAMPLE_STUDENTS);
+  const [editingId, setEditingId] = useState(null);
+
+  const editingStudent = students.find(s => s.id === editingId) || null;
 
   function handleSave(data) {
-    setStudents(list => [...list, { id: crypto.randomUUID(), ...data }]);
+    if (editingId) {
+      setStudents(list => list.map(s => (s.id === editingId ? { ...s, ...data } : s)));
+      setEditingId(null);
+    } else {
+      setStudents(list => [...list, { id: crypto.randomUUID(), ...data }]);
+    }
   }
 
   function handleDelete(id) {
-  const s = students.find(x => x.id === id);
-  if (s && window.confirm(`Delete ${s.name}?`)) {
-    setStudents(list => list.filter(x => x.id !== id));
+    const s = students.find(x => x.id === id);
+    if (s && window.confirm(`Delete ${s.name}?`)) {
+      setStudents(list => list.filter(x => x.id !== id));
+      if (editingId === id) setEditingId(null);
+    }
   }
-}
 
   return (
     <>
       <Header />
       <main className="container">
-        <StudentForm students={students} onSave={handleSave} />
+        <StudentForm
+          key={editingId ?? 'new'}
+          students={students}
+          editingStudent={editingStudent}
+          onSave={handleSave}
+          onCancel={() => setEditingId(null)}
+        />
         <section className="card">
           <h2>Students</h2>
-          <StudentTable students={students} onDelete={handleDelete} />
+          <StudentTable students={students} onEdit={setEditingId} onDelete={handleDelete} />
         </section>
       </main>
       <footer>Made with React &amp; Vite</footer>
