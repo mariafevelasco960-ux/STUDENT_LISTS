@@ -3,6 +3,7 @@ import Header from './components/Header';
 import StudentForm from './components/StudentForm';
 import StudentTable from './components/StudentTable';
 import useLocalStorage from './hooks/useLocalStorage';
+import Toolbar from './components/Toolbar';
 import { SAMPLE_STUDENTS, STORAGE_KEY } from './constants';
 
 export default function App() {
@@ -10,6 +11,12 @@ export default function App() {
   const [editingId, setEditingId] = useState(null);
 
   const editingStudent = students.find(s => s.id === editingId) || null;
+
+  const [search, setSearch] = useState('');
+  const q = search.trim().toLowerCase();
+  const visible = students.filter(
+    s => !q || [s.name, s.email, s.course].some(v => v.toLowerCase().includes(q))
+  );
 
   function handleSave(data) {
     if (editingId) {
@@ -41,7 +48,8 @@ export default function App() {
         />
         <section className="card">
           <h2>Students</h2>
-          <StudentTable students={students} onEdit={setEditingId} onDelete={handleDelete} />
+          <Toolbar search={search} onSearch={setSearch} />
+          <StudentTable students={visible} onEdit={setEditingId} onDelete={handleDelete} />
         </section>
       </main>
       <footer>Made with React &amp; Vite</footer>

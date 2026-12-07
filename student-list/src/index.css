@@ -79,3 +79,8 @@ input, select {
 input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
 .error { color: var(--danger); min-height: 1em; }
 .actions { margin-top: 1rem; display: flex; gap: .5rem; }
+
+
+/* ---------- Toolbar ---------- */
+.toolbar { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.toolbar input[type="search"] { flex: 1 1 220px; }
